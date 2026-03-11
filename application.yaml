@@ -7,17 +7,21 @@ spec:
   project: default
 
   source:
-    repoURL: https://gitlab.com/nanuchi/argocd-app-config.git
+    repoURL: https://github.com/nimeshgaria/ArgoCD-beginner-project.git
     targetRevision: HEAD
     path: dev
   destination: 
     server: https://kubernetes.default.svc
     namespace: myapp
 
+  # if namespace not present, create automatically
   syncPolicy:
     syncOptions:
     - CreateNamespace=true
 
-    automated:
+
+    #automatically tracks and sync from git repo
+    automated: 
       selfHeal: true
+      #delete resources if needed as per git repo
       prune: true
